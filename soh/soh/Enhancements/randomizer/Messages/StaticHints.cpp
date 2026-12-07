@@ -143,7 +143,7 @@ void BuildSkulltulaPeopleMessage(uint16_t* textId, bool* loadFromMessageTable) {
     } else {
         return;
     }
-    Rando::Item& item = Rando::StaticData::RetrieveItem(RAND_GET_ITEM_LOC(rc)->GetPlacedRandomizerGet());
+    Rando::ItemLocation* itemLoc = RAND_GET_ITEM_LOC(rc);
     CustomMessage msg = CustomMessage("Yeaaarrgh! I'm cursed!!^Please save me by destroying %y[[d]] Spiders of the "
                                       "Curse%w and I will give you [[color]][[1]]%w!",
                                       /*german*/
@@ -153,6 +153,7 @@ void BuildSkulltulaPeopleMessage(uint16_t* textId, bool* loadFromMessageTable) {
                                       "Yeaaarrgh! Je suis maudit!^Détruit encore %y[[d]] Araignées de la Malédiction%w "
                                       "et j'aurai quelque chose à te donner! [[color]]([[1]])%w");
     msg.InsertNumber(count);
+<<<<<<< HEAD
     msg.Replace("[[color]]", item.GetColor());
     CustomMessage hintName = item.GetHint().GetHintMessage();
 #ifdef COMBO_BUILD
@@ -169,6 +170,10 @@ void BuildSkulltulaPeopleMessage(uint16_t* textId, bool* loadFromMessageTable) {
     }
 #endif
     msg.InsertNames({ hintName });
+=======
+    msg.Replace("[[color]]", itemLoc->GetPlacedItemColor());
+    msg.InsertNames({ itemLoc->GetPlacedItemHintText().GetHintMessage() });
+>>>>>>> vendor-soh
     msg.AutoFormat();
     msg.LoadIntoFont();
     *loadFromMessageTable = false;
@@ -183,6 +188,7 @@ void Build100SkullsHintMessage(uint16_t* textId, bool* loadFromMessageTable) {
                                       /*french*/
                                       "Yeaaarrgh! Je suis maudit!^Détruit encore %y100 Araignées de la Malédiction%w "
                                       "et j'aurai quelque chose à te donner! [[color]]([[1]])%w");
+<<<<<<< HEAD
     Rando::Item& item =
         Rando::StaticData::RetrieveItem(RAND_GET_ITEM_LOC(RC_KAK_100_GOLD_SKULLTULA_REWARD)->GetPlacedRandomizerGet());
     msg.Replace("[[color]]", item.GetColor());
@@ -201,6 +207,11 @@ void Build100SkullsHintMessage(uint16_t* textId, bool* loadFromMessageTable) {
     }
 #endif
     msg.InsertNames({ hintName });
+=======
+    Rando::ItemLocation* itemLoc = RAND_GET_ITEM_LOC(RC_KAK_100_GOLD_SKULLTULA_REWARD);
+    msg.Replace("[[color]]", itemLoc->GetPlacedItemColor());
+    msg.InsertNames({ itemLoc->GetPlacedItemHintText().GetHintMessage() });
+>>>>>>> vendor-soh
     msg.AutoFormat();
     msg.LoadIntoFont();
     *loadFromMessageTable = false;

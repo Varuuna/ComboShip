@@ -15,9 +15,9 @@
       "branch": "develop",
       "prefix": "soh",
       "subtree": "soh",
-      "mergedSha": "f0599f96f",
-      "mergedDate": "2026-10-19",
-      "mergedTag": "9.3.1"
+      "mergedSha": "682e2695c",
+      "mergedDate": "2026-12-07",
+      "mergedTag": "9.3.2"
     },
     "mm": {
       "remote": "https://github.com/2ship2harkinian/2ship2harkinian.git",
